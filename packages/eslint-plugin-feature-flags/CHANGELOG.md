@@ -1,5 +1,11 @@
 # eslint-plugin-feature-flags
 
+## 0.2.2
+
+### Patch Changes
+
+- [#23](https://github.com/arnaud-zg/eslint-plugin-feature-flags/pull/23) [`388b08f`](https://github.com/arnaud-zg/eslint-plugin-feature-flags/commit/388b08f1ce8ab36bb5a9808ea3dba4100edd30e7) Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - Releases go through shiplane 0.6.0-nightly.21, and each shipped pull request gets a release comment.
+
 ## 0.2.1
 
 ### Patch Changes
