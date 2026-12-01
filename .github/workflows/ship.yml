@@ -48,7 +48,7 @@ jobs:
         with:
           ref: ${{ contains(fromJSON('[]'), inputs.environment) && inputs.ref || '' }}
           fetch-depth: 0
-      - uses: arnaud-zg/js-packages/.github/actions/ship@70a8bd6176f01b46dfca1c10a84ecb7e1e80ebed # shiplane@0.6.0-nightly.18
+      - uses: arnaud-zg/js-packages/.github/actions/ship@6a8d37c90fe20e34b3dc9b4476f187089b25d7ac # shiplane@0.6.0-nightly.21
         with:
           units: ${{ inputs.units }}
           environment: ${{ inputs.environment }}
