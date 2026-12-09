@@ -1,17 +1,17 @@
 # Ships with shiplane: `pnpm shiplane ship --via ci`, or Run workflow here.
 # Written by `shiplane setup`; `shiplane doctor` keeps the pin current.
 name: Ship
-run-name: Ship to ${{ inputs.environment }}${{ inputs.dry-run && ' (dry run)' || '' }}
+run-name: Ship to ${{ inputs.destination }}${{ inputs.dry-run && ' (dry run)' || '' }}
 
 on:
   workflow_dispatch:
     inputs:
       units:
-        description: "Units to ship, space separated (empty: every unit the environment lacks)"
+        description: "Units to ship, space separated (empty: every unit not there yet)"
         type: string
         default: ""
-      environment:
-        description: "Where to ship the ref this runs on"
+      destination:
+        description: "Where to ship the ref this runs on: <provider>/<environment> for apps, a channel for npm packages"
         type: choice
         options: [snapshot, nightly, alpha, beta, rc, latest]
         default: snapshot
@@ -34,22 +34,22 @@ permissions:
 
 jobs:
   ship:
-    name: Ship to ${{ inputs.environment }}
+    name: Ship to ${{ inputs.destination }}
     runs-on: ubuntu-26.04
-    # A dry run reads the environment's secrets and records no deployment.
+    # For its secrets and branch rules: shiplane records each deploy, so GitHub records none.
     environment:
-      name: ${{ inputs.environment }}
-      deployment: ${{ !inputs.dry-run }}
+      name: ${{ inputs.destination }}
+      deployment: false
     concurrency:
-      group: ship-${{ inputs.environment }}
+      group: ship-${{ inputs.destination }}
       cancel-in-progress: false
     steps:
       - uses: actions/checkout@v5
         with:
-          ref: ${{ contains(fromJSON('[]'), inputs.environment) && inputs.ref || '' }}
+          ref: ${{ contains(fromJSON('[]'), inputs.destination) && inputs.ref || '' }}
           fetch-depth: 0
-      - uses: arnaud-zg/js-packages/.github/actions/ship@6a8d37c90fe20e34b3dc9b4476f187089b25d7ac # shiplane@0.6.0-nightly.21
+      - uses: arnaud-zg/js-packages/packages/shiplane/.github/actions/ship@16db33483a0c5e60c2ac770f6f97842d5be1949c # shiplane@0.6.0-rc.6
         with:
           units: ${{ inputs.units }}
-          environment: ${{ inputs.environment }}
+          destination: ${{ inputs.destination }}
           dry-run: ${{ inputs.dry-run }}
