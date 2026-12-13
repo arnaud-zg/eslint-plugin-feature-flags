@@ -1,5 +1,13 @@
 # eslint-plugin-feature-flags
 
+## 0.2.3
+
+### Patch Changes
+
+- [#26](https://github.com/arnaud-zg/eslint-plugin-feature-flags/pull/26) [`06b3464`](https://github.com/arnaud-zg/eslint-plugin-feature-flags/commit/06b3464a4c5a36d89bc7c3a61a7f003b1b8bf520) Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - The README links its docs with one table of the four pages, the same in every package.
+
+- [#25](https://github.com/arnaud-zg/eslint-plugin-feature-flags/pull/25) [`24c62bb`](https://github.com/arnaud-zg/eslint-plugin-feature-flags/commit/24c62bbf8f50b25f89ff707e5d9531bb6e730c01) Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - Ship with shiplane 0.6.0-rc.6.
+
 ## 0.2.2
 
 ### Patch Changes
