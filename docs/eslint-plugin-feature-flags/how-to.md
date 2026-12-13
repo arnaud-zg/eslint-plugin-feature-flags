@@ -2,7 +2,7 @@
 [🚀 Tutorial](./tutorial.md) · **🛠️ How-to** · [📖 Reference](./reference.md) ·
 [💡 Explanation](./explanation.md)
 
-# 🛠️ How-to guides: `eslint-plugin-feature-flags`
+# 🛠️ How-to guides
 
 Short recipes, one task each. Every setting they use is in the [Reference](./reference.md).
 

@@ -1,7 +1,7 @@
 [🏠 Home](../../README.md) · [📚 Docs](../README.md) · Contributing: [🛠️ How-to](./how-to.md) · **📖
 Reference** · [💡 Explanation](./explanation.md)
 
-# 📖 Reference: Contributing
+# 📖 Reference
 
 ## Layout
 

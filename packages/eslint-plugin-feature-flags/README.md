@@ -123,17 +123,11 @@ or `function`: then its braces stay. `remove-entirely` is another name for `pres
 
 Then delete the flag from `featureFlags` and from your flag provider.
 
-## 📚 Docs
+## 📚 Documentation
 
-- 🚀
-  **[Tutorial](https://github.com/arnaud-zg/eslint-plugin-feature-flags/blob/main/docs/eslint-plugin-feature-flags/tutorial.md)**:
-  catch an expired flag and a typo, then remove the flag
-- 🛠️
-  **[How-to](https://github.com/arnaud-zg/eslint-plugin-feature-flags/blob/main/docs/eslint-plugin-feature-flags/how-to.md)**:
-  TypeScript, your own flag function, permanent flags
-- 📖
-  **[Reference](https://github.com/arnaud-zg/eslint-plugin-feature-flags/blob/main/docs/eslint-plugin-feature-flags/reference.md)**:
-  every setting, rule, option and message
-- 💡
-  **[Explanation](https://github.com/arnaud-zg/eslint-plugin-feature-flags/blob/main/docs/eslint-plugin-feature-flags/explanation.md)**:
-  why the rules read flags the way they do
+| If you want to…                  | Read                                                                                                                                 |
+| -------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| learn by doing, from scratch     | 🚀 [Tutorial](https://github.com/arnaud-zg/eslint-plugin-feature-flags/blob/main/docs/eslint-plugin-feature-flags/tutorial.md)       |
+| get a specific task done         | 🛠️ [How-to guides](https://github.com/arnaud-zg/eslint-plugin-feature-flags/blob/main/docs/eslint-plugin-feature-flags/how-to.md)    |
+| look up a command, field or rule | 📖 [Reference](https://github.com/arnaud-zg/eslint-plugin-feature-flags/blob/main/docs/eslint-plugin-feature-flags/reference.md)     |
+| understand why it works this way | 💡 [Explanation](https://github.com/arnaud-zg/eslint-plugin-feature-flags/blob/main/docs/eslint-plugin-feature-flags/explanation.md) |

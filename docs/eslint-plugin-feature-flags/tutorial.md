@@ -2,7 +2,9 @@
 Tutorial** · [🛠️ How-to](./how-to.md) · [📖 Reference](./reference.md) ·
 [💡 Explanation](./explanation.md)
 
-# 🚀 Tutorial: catch an expired flag and a typo, then remove the flag
+# 🚀 Tutorial
+
+**Catch an expired flag and a typo, then remove the flag.**
 
 New here? Do this once, in order: 5 steps, about 10 minutes.
 

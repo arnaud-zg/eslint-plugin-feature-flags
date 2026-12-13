@@ -1,7 +1,11 @@
 [🏠 Home](../../README.md) · [📚 Docs](../README.md) · Contributing: [🛠️ How-to](./how-to.md) ·
 [📖 Reference](./reference.md) · **💡 Explanation**
 
-# 💡 Explanation: Contributing
+# 💡 Explanation
+
+This page is for you if you change the repository itself, not use the package. It explains why the
+repository publishes one package, how versions are decided, and why the examples in the docs are run
+by tests instead of pasted.
 
 ## The repo holds one published package
 
