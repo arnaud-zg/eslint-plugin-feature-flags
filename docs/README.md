@@ -2,6 +2,8 @@
 
 # 📚 Documentation
 
+**Stop old feature flags from piling up in your code.**
+
 `eslint-plugin-feature-flags` reports feature flags past their expiry date or missing from your
 config, and removes a settled flag for you. Its four pages follow [Diátaxis](https://diataxis.fr/):
 pick the one that matches what you need right now.

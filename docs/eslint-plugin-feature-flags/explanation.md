@@ -2,10 +2,14 @@
 [🚀 Tutorial](./tutorial.md) · [🛠️ How-to](./how-to.md) · [📖 Reference](./reference.md) · **💡
 Explanation**
 
-# 💡 Explanation: `eslint-plugin-feature-flags`
+# 💡 Explanation
 
-Why the rules read flags the way they do. The facts they rest on are in the
-[Reference](./reference.md).
+Old feature flags stop piling up in your code: the linter tells you when one has expired, catches a
+typo in a flag's name, and removes a settled flag for you. Each flag is declared once, with the last
+day it may live, and every rule reads that one list. ESLint never checks that shared list, so the
+plugin checks it itself and names the key that is wrong.
+
+The facts they rest on are in the [Reference](./reference.md).
 
 ```mermaid
 flowchart LR
@@ -45,10 +49,12 @@ before the code runs, so no rule guesses at it.
 ## A settled flag becomes a value, then the code simplifies around it
 
 `cleanup-feature-flag` replaces each read with `true` or `false`, then simplifies the `if`, `? :`,
-`&&` or `||` around it. The code left is what users already ran with that value, so the fix changes
-no behaviour. A kept block keeps its braces when it declares `let`, `const`, `class` or `function`,
-so its names cannot clash with the code around it. Imports the removed branch used stay: an unused
-import is already the job of `no-unused-vars` and your bundler.
+`&&` or `||` around it. **The code left is what users already ran with that value**, so the fix
+changes no behaviour.
+
+Two things stay on purpose. A kept block keeps its braces when it declares `let`, `const`, `class`
+or `function`, so its names cannot clash with the code around it. And imports the removed branch
+used stay too: an unused import is already the job of `no-unused-vars` and your bundler.
 
 ## One package, with no runtime dependencies
 

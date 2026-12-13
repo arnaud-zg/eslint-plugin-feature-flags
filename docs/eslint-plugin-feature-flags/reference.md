@@ -2,7 +2,7 @@
 [🚀 Tutorial](./tutorial.md) · [🛠️ How-to](./how-to.md) · **📖 Reference** ·
 [💡 Explanation](./explanation.md)
 
-# 📖 Reference: `eslint-plugin-feature-flags`
+# 📖 Reference
 
 2 settings, 3 rules, 1 config. Every table names the source file that defines it, under
 `packages/eslint-plugin-feature-flags/`. A working config:

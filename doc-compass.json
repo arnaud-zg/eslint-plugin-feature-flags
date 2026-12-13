@@ -3,7 +3,8 @@
     {
       "folder": "docs/eslint-plugin-feature-flags",
       "index": "../README.md",
-      "examples": "packages/eslint-plugin-feature-flags/examples"
+      "examples": "packages/eslint-plugin-feature-flags/examples",
+      "readme": "packages/eslint-plugin-feature-flags/README.md"
     },
     {
       "folder": "docs/contributing",

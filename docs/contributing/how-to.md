@@ -1,7 +1,7 @@
 [🏠 Home](../../README.md) · [📚 Docs](../README.md) · Contributing: **🛠️ How-to** ·
 [📖 Reference](./reference.md) · [💡 Explanation](./explanation.md)
 
-# 🛠️ How-to guides: Contributing
+# 🛠️ How-to guides
 
 Your first pull request is walked through in [CONTRIBUTING.md](../../CONTRIBUTING.md). These are the
 maintainer's tasks.
