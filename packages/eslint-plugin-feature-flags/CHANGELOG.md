@@ -1,5 +1,12 @@
 # eslint-plugin-feature-flags
 
+## 0.2.4
+
+### Patch Changes
+
+- [#28](https://github.com/arnaud-zg/eslint-plugin-feature-flags/pull/28) [`85f6b51`](https://github.com/arnaud-zg/eslint-plugin-feature-flags/commit/85f6b51a21f084dc5e73f41bc3f4e8d1ef9d5227) Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - The README opens with the same badges and library table as every package, and ends with its
+  documentation and changelog.
+
 ## 0.2.3
 
 ### Patch Changes
