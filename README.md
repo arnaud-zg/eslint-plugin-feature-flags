@@ -5,7 +5,9 @@
 </p>
 
 <div align="center">
-  ESLint rules that keep feature flags from turning into technical debt.
+  <b>Keep feature flags from turning into technical debt.</b>
+  <br/>
+  ESLint rules catch expired and unknown flags, and an autofix removes a flag once it is settled.
 </div>
 
 <div align="center">

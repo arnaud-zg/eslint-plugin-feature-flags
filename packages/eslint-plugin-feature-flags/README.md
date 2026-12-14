@@ -14,8 +14,8 @@
 
 </div>
 
-ESLint rules for feature flag hygiene: flags past their expiry date, flags missing from your config,
-and an autofix that removes a flag once it is settled.
+**Keep feature flags from turning into technical debt: ESLint catches the expired and unknown ones,
+and an autofix removes a flag once it is settled.**
 
 ```text
 app.js
