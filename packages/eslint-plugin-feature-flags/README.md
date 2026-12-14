@@ -1,5 +1,19 @@
 # 🚩 eslint-plugin-feature-flags
 
+<div align="center">
+
+<img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT">
+<img src="https://img.shields.io/badge/TypeScript-007ACC?logo=typescript&logoColor=white" alt="TypeScript">
+<img src="https://img.shields.io/badge/ESM-Ready-green" alt="ESM Ready">
+<img src="https://img.shields.io/badge/node-%3E%3D18.18-339933?logo=node.js&logoColor=white" alt="Node >=18.18">
+
+<table>
+<tr><th>Library</th><th>Version</th><th>Downloads</th></tr>
+<tr><td><a href="https://github.com/arnaud-zg/eslint-plugin-feature-flags/blob/main/packages/eslint-plugin-feature-flags/README.md"><code>eslint-plugin-feature-flags</code></a></td><td><a href="https://www.npmjs.com/package/eslint-plugin-feature-flags"><img src="https://img.shields.io/npm/v/eslint-plugin-feature-flags.svg?label=npm" alt="eslint-plugin-feature-flags npm version"></a></td><td><a href="https://npm-stat.com/charts.html?package=eslint-plugin-feature-flags"><img src="https://img.shields.io/npm/dm/eslint-plugin-feature-flags.svg?label=downloads" alt="eslint-plugin-feature-flags npm downloads"></a></td></tr>
+</table>
+
+</div>
+
 ESLint rules for feature flag hygiene: flags past their expiry date, flags missing from your config,
 and an autofix that removes a flag once it is settled.
 
@@ -131,3 +145,4 @@ Then delete the flag from `featureFlags` and from your flag provider.
 | get a specific task done         | 🛠️ [How-to guides](https://github.com/arnaud-zg/eslint-plugin-feature-flags/blob/main/docs/eslint-plugin-feature-flags/how-to.md)    |
 | look up a command, field or rule | 📖 [Reference](https://github.com/arnaud-zg/eslint-plugin-feature-flags/blob/main/docs/eslint-plugin-feature-flags/reference.md)     |
 | understand why it works this way | 💡 [Explanation](https://github.com/arnaud-zg/eslint-plugin-feature-flags/blob/main/docs/eslint-plugin-feature-flags/explanation.md) |
+| see what changed in each release | 📜 [Changelog](https://github.com/arnaud-zg/eslint-plugin-feature-flags/blob/main/packages/eslint-plugin-feature-flags/CHANGELOG.md) |
