@@ -1,5 +1,11 @@
 # eslint-plugin-feature-flags
 
+## 0.2.5
+
+### Patch Changes
+
+- [#30](https://github.com/arnaud-zg/eslint-plugin-feature-flags/pull/30) [`4bc9bbb`](https://github.com/arnaud-zg/eslint-plugin-feature-flags/commit/4bc9bbb8d4f7186115b7fc1e9e3404957f4957f4) Thanks [@arnaud-zg](https://github.com/arnaud-zg)! - The README leads with one bold sentence: what you get, then what does it.
+
 ## 0.2.4
 
 ### Patch Changes
