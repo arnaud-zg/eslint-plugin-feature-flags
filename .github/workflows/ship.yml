@@ -13,8 +13,8 @@ on:
       destination:
         description: "Where to ship the ref this runs on: <provider>/<step>, or <provider>/try for a branch"
         type: choice
-        options: [npm/production, npm/try]
-        default: npm/production
+        options: [npm/nightly, npm/alpha, npm/beta, npm/rc, npm/production, npm/try]
+        default: npm/nightly
       ref:
         description: "The tag to ship; shiplane sets it (empty: the ref this runs on)"
         type: string

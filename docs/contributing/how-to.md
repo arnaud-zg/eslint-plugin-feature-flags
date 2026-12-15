@@ -35,7 +35,7 @@ directly.
    ```sh
    git checkout main && git pull
    pnpm shiplane status   # what is pending
-   pnpm release           # opens the release PR
+   pnpm release           # asks which step: pick production to open the release PR
    ```
 
 3. Merge it, then run `pnpm release` again on `main`. It tags the version, publishes it to npm and
@@ -51,10 +51,11 @@ only look:
 gh workflow run ship.yml --ref main -f destination=npm/production -f dry-run=true
 ```
 
-| Destination      | Branch | npm gets                                                     |
-| ---------------- | ------ | ------------------------------------------------------------ |
-| `npm/production` | `main` | the merged release PR's version under `latest`               |
-| `npm/try`        | any    | `<next>-<branch>.<sha>` under the branch's name, no tag kept |
+| Destination                                      | Branch | npm gets                                                     |
+| ------------------------------------------------ | ------ | ------------------------------------------------------------ |
+| `npm/nightly`, `npm/alpha`, `npm/beta`, `npm/rc` | `main` | `<next>-<step>.<n>` under that tag, changesets kept          |
+| `npm/production`                                 | `main` | the merged release PR's version under `latest`               |
+| `npm/try`                                        | any    | `<next>-<branch>.<sha>` under the branch's name, no tag kept |
 
 One-time setup, from your own terminal (npm asks for 2FA): trust the workflow, so it publishes with
 no token.
