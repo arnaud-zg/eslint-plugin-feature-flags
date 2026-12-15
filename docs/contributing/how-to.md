@@ -43,19 +43,18 @@ directly.
 
 ## Publish from GitHub Actions
 
-`pnpm release` and `pnpm shiplane test-release` ask: GitHub Actions or this machine. GitHub Actions
-runs `.github/workflows/ship.yml`, written by `shiplane doctor`. Start it yourself, with **dry-run**
-to only look:
+`pnpm release` and `pnpm shiplane try` ask: GitHub Actions or this machine. GitHub Actions runs
+`.github/workflows/ship.yml`, written by `shiplane doctor`. Start it yourself, with **dry-run** to
+only look:
 
 ```sh
-gh workflow run ship.yml --ref main -f environment=nightly -f dry-run=true
+gh workflow run ship.yml --ref main -f destination=npm/production -f dry-run=true
 ```
 
-| Environment                      | Branch | npm gets                                       |
-| -------------------------------- | ------ | ---------------------------------------------- |
-| `snapshot`                       | any    | `<next>-<branch>.<sha>`, no tag kept           |
-| `nightly`, `alpha`, `beta`, `rc` | `main` | `<next>-<channel>.<n>` under that tag          |
-| `latest`                         | `main` | the merged release PR's version under `latest` |
+| Destination      | Branch | npm gets                                                     |
+| ---------------- | ------ | ------------------------------------------------------------ |
+| `npm/production` | `main` | the merged release PR's version under `latest`               |
+| `npm/try`        | any    | `<next>-<branch>.<sha>` under the branch's name, no tag kept |
 
 One-time setup, from your own terminal (npm asks for 2FA): trust the workflow, so it publishes with
 no token.
