@@ -166,7 +166,8 @@ const foldLogical = (
  * `if`, `? :`, `&&` or `||` around it keeps only the code that value runs. `!flag` counts too.
  */
 export const foldFlag = (fold: Fold, read: Parented, value: boolean): Rule.Fix => {
-  let node = read;
+  // `flags?.isEnabled("x")` sits in a chain node of its own: when the chain ends there, fold around it.
+  let node = read.parent.type === "ChainExpression" ? read.parent : read;
   let truth = value;
   while (node.parent.type === "UnaryExpression" && node.parent.operator === "!") {
     node = node.parent;
