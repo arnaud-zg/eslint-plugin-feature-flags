@@ -28,6 +28,59 @@ const textOf = ({ sourceCode }: Fold, node: Node): string => {
   return sourceCode.text.slice(first.range[0], last.range[1]);
 };
 
+/** Statements that end at a `;`, which code without semicolons leaves out. */
+const ENDS_WITH_SEMICOLON = new Set([
+  "ExpressionStatement",
+  "VariableDeclaration",
+  "ReturnStatement",
+  "ThrowStatement",
+  "ExportDefaultDeclaration",
+  "ExportNamedDeclaration",
+]);
+
+const COMMENTS_FIRST = /^(?:\s|\/\/.*|\/\*[\s\S]*?\*\/)+/;
+
+/** What a line may start with and still continue the one before it, when that has no `;`. */
+const CONTINUES = /^[([`/+-]/;
+
+/** Statement text that `;` must keep apart from the statement before it, in code without semicolons. */
+const keptApart = ({ sourceCode }: Fold, statement: Parented, text: string): string => {
+  if (!inStatementList(statement) || !CONTINUES.test(text.replace(COMMENTS_FIRST, ""))) return text;
+  const before = sourceCode.getTokenBefore(statement);
+  const { parent } = statement;
+  const siblings: Node[] =
+    parent.type === "SwitchCase" ? parent.consequent : "body" in parent ? [parent.body].flat() : [];
+  const previous = siblings[siblings.indexOf(statement) - 1];
+  if (!previous || before?.value === ";") return text;
+  return before?.value === "}" && !ENDS_WITH_SEMICOLON.has(previous.type) ? text : `;${text}`;
+};
+
+/** An expression that, first in a statement, would be read as a block or a declaration. */
+const READ_AS_STATEMENT = /^(?:\{|(?:async\s+)?function\b|class\b|let\s*\[)/;
+
+/** The statement an expression starts, when it is the first thing in it. */
+const statementStartedBy = ({ sourceCode }: Fold, expression: Parented): Parented | undefined => {
+  const [start] = sourceCode.getRange(expression);
+  let node = expression;
+  while (node.type !== "ExpressionStatement") {
+    if (node.type === "Program" || sourceCode.getRange(node)[0] !== start) return undefined;
+    node = node.parent as Parented;
+  }
+  return sourceCode.getRange(node)[0] === start ? node : undefined;
+};
+
+/**
+ * Replaces an expression, so the code around it still reads it as one: an object an arrow function
+ * returns keeps parentheses, or it would become the function's block.
+ */
+const replaceExpression = (fold: Fold, expression: Parented, text: string): Rule.Fix => {
+  const statement = statementStartedBy(fold, expression);
+  const inArrow = fold.sourceCode.getTokenBefore(expression)?.value === "=>";
+  const misread = (inArrow && text.startsWith("{")) || (statement && READ_AS_STATEMENT.test(text));
+  const safe = misread ? `(${text})` : text;
+  return fold.fixer.replaceText(expression, statement ? keptApart(fold, statement, safe) : safe);
+};
+
 /** The node's range, grown to whole lines when nothing else shares them. */
 const wholeLines = ({ sourceCode }: Fold, node: Node): AST.Range => {
   const { text } = sourceCode;
@@ -87,9 +140,12 @@ const foldIf = (fold: Fold, statement: Parented<IfStatement>, truth: boolean): R
     return removeStatement(fold, statement);
   }
   if (kept.type === "BlockStatement" && inStatementList(statement) && canSpread(kept)) {
-    return fold.fixer.replaceText(statement, blockBody(fold, kept, statement));
+    return fold.fixer.replaceText(
+      statement,
+      keptApart(fold, statement, blockBody(fold, kept, statement)),
+    );
   }
-  return fold.fixer.replaceText(statement, textOf(fold, kept));
+  return fold.fixer.replaceText(statement, keptApart(fold, statement, textOf(fold, kept)));
 };
 
 /** `flag && x` is `x` when on and `false` when off; `flag || x` is `true` when on and `x` when off. */
@@ -99,7 +155,7 @@ const foldLogical = (
   truth: boolean,
 ): Rule.Fix => {
   const keepsRight = (expression.operator === "&&") === truth;
-  if (keepsRight) return fold.fixer.replaceText(expression, textOf(fold, expression.right));
+  if (keepsRight) return replaceExpression(fold, expression, textOf(fold, expression.right));
   const { parent } = expression;
   if (parent.type === "ExpressionStatement") return removeStatement(fold, parent);
   return fold.fixer.replaceText(expression, String(truth));
@@ -110,7 +166,8 @@ const foldLogical = (
  * `if`, `? :`, `&&` or `||` around it keeps only the code that value runs. `!flag` counts too.
  */
 export const foldFlag = (fold: Fold, read: Parented, value: boolean): Rule.Fix => {
-  let node = read;
+  // `flags?.isEnabled("x")` sits in a chain node of its own: when the chain ends there, fold around it.
+  let node = read.parent.type === "ChainExpression" ? read.parent : read;
   let truth = value;
   while (node.parent.type === "UnaryExpression" && node.parent.operator === "!") {
     node = node.parent;
@@ -119,7 +176,8 @@ export const foldFlag = (fold: Fold, read: Parented, value: boolean): Rule.Fix =
   const { parent } = node;
   if (parent.type === "IfStatement" && parent.test === node) return foldIf(fold, parent, truth);
   if (parent.type === "ConditionalExpression" && parent.test === node) {
-    return fold.fixer.replaceText(
+    return replaceExpression(
+      fold,
       parent,
       textOf(fold, truth ? parent.consequent : parent.alternate),
     );
