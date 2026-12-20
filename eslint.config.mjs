@@ -3,9 +3,10 @@ import tseslint from "typescript-eslint";
 
 export default tseslint.config(
   // Test fixtures are sample code the rules read, not code this repo runs.
-  // shiplane.config.ts sits outside every tsconfig.
+  // shiplane.config.ts and maturity-score.config.ts sit outside every tsconfig.
   {
     ignores: [
+      "maturity-score.config.ts",
       "shiplane.config.ts",
       "**/examples/**",
       "**/__tests__/fixtures/**",
