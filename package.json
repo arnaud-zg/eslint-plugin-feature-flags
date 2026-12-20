@@ -48,9 +48,9 @@
     "typescript-eslint": "catalog:",
     "vitest": "catalog:"
   },
-  "packageManager": "pnpm@10.11.1",
+  "packageManager": "pnpm@10.34.10",
   "engines": {
     "node": ">=22",
-    "pnpm": ">=10.10.0"
+    "pnpm": ">=10.17.0"
   }
 }
