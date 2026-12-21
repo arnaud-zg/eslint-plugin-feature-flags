@@ -13,6 +13,7 @@
 <div align="center">
   <a href="https://www.npmjs.com/package/eslint-plugin-feature-flags"><img src="https://img.shields.io/npm/v/eslint-plugin-feature-flags" alt="npm version"></a>
   <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
+  <a href="./.maturity-score/README.md"><img src="./.maturity-score/eslint-plugin-feature-flags.svg" alt="eslint-plugin-feature-flags maturity"></a>
 </div>
 
 Feature flags ship code safely, then stay in the code long after the decision is made. This plugin

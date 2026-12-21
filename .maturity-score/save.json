@@ -1,0 +1,50 @@
+{
+  "playedAt": "2026-12-20T07:14:26.252Z",
+  "subjects": {
+    "eslint-plugin-feature-flags": {
+      "level": 0,
+      "results": {
+        "No surprise breaks": {
+          "met": false,
+          "evidence": "breaking 0.2.0 on 2026-11-26: calm again on 2027-02-26",
+          "checkedAt": "2026-12-20T07:14:26.252Z"
+        },
+        "No open serious bug": {
+          "met": true,
+          "evidence": "no serious bug in 1 months",
+          "checkedAt": "2026-12-20T07:14:26.252Z"
+        },
+        "Works from the README": {
+          "met": true,
+          "evidence": "examples/ run by src/examples.test.ts",
+          "checkedAt": "2026-12-20T07:14:26.252Z"
+        },
+        "Says where it runs": {
+          "met": true,
+          "evidence": "runs on node ^18.18.0 || ^20.9.0 || >=21.1.0, eslint",
+          "checkedAt": "2026-12-20T07:14:26.252Z"
+        },
+        "1.0 released": {
+          "met": false,
+          "evidence": "release 1.0.0 (on 0.2.6)",
+          "checkedAt": "2026-12-20T07:14:26.252Z"
+        },
+        "Kept its promise": {
+          "met": false,
+          "evidence": "breaking 0.2.0 on 2026-11-26: calm again on 2027-05-26",
+          "checkedAt": "2026-12-20T07:14:26.252Z"
+        },
+        "Used every day": {
+          "met": false,
+          "evidence": "16 downloads on a typical day, last 30 days; needs 20",
+          "checkedAt": "2026-12-20T07:14:26.252Z"
+        },
+        "Used by other repos": {
+          "met": false,
+          "evidence": "0 of 2 public repos use it",
+          "checkedAt": "2026-12-20T07:14:26.252Z"
+        }
+      }
+    }
+  }
+}

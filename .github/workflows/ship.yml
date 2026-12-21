@@ -48,7 +48,7 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
           fetch-depth: 0
-      - uses: arnaud-zg/js-packages/packages/shiplane/.github/actions/ship@a2b017a2417411385a533f6b2feea8c7d529906f # shiplane@0.6.0-rc.24
+      - uses: arnaud-zg/js-packages/packages/shiplane/.github/actions/ship@427e5342f68ced4679449e547439445a45674e09 # shiplane@0.6.0-rc.36
         with:
           units: ${{ inputs.units }}
           destination: ${{ inputs.destination }}

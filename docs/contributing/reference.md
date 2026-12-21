@@ -34,6 +34,8 @@ instead of pasting them.
 | `pnpm test:mutate`             | Stryker mutation testing, by hand only                                    |
 | `pnpm build`                   | builds the package with `tsdown`                                          |
 | `pnpm verify`                  | typecheck, lint, lint:md, format:check, test, build                       |
+| `pnpm maturity-score`          | plays a round of [the maturity score](#the-maturity-score)                |
+| `pnpm maturity-score:pr`       | plays a round and opens a pull request of `.maturity-score/` alone        |
 | `pnpm changeset`               | records a pending version bump, see [Changeset rules](#changeset-rules)   |
 | `pnpm release`                 | `pnpm build && shiplane`, see [How-to](./how-to.md#release-a-new-version) |
 | `pnpm shiplane status`         | what would be released next                                               |
@@ -52,6 +54,24 @@ Source: the root `package.json`.
 ```sh
 pnpm changeset --patch eslint-plugin-feature-flags -m "What now works."
 ```
+
+## The maturity score
+
+[`.maturity-score/`](../../.maturity-score/README.md) says how far to trust the plugin, and the one
+thing to do next. The levels are shared by every library of the maintainer:
+[`library.json`](https://github.com/arnaud-zg/configs/blob/main/maturity-score/library.json) in
+`@arnaud-zg/configs`, and
+[when each quest is met](https://github.com/arnaud-zg/configs/blob/main/docs/reference.md#maturity-game-for-libraries).
+
+To refresh the badge in the main README, run this on an up to date `main` with nothing uncommitted:
+
+```sh
+GH_TOKEN=$(gh auth token) pnpm maturity-score:pr
+```
+
+"No open serious bug" reads issues labelled `bug`, `priority: high` and
+`pkg: eslint-plugin-feature-flags`. This repository does not use the last two, so that quest always
+passes here.
 
 ## Findability rules
 
