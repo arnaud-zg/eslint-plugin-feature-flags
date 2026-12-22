@@ -10,11 +10,31 @@
   ESLint rules catch expired and unknown flags, and an autofix removes a flag once it is settled.
 </div>
 
+---
+
 <div align="center">
-  <a href="https://www.npmjs.com/package/eslint-plugin-feature-flags"><img src="https://img.shields.io/npm/v/eslint-plugin-feature-flags" alt="npm version"></a>
-  <a href="https://opensource.org/licenses/MIT"><img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT"></a>
-  <a href="./.maturity-score/README.md"><img src="./.maturity-score/eslint-plugin-feature-flags.svg" alt="eslint-plugin-feature-flags maturity"></a>
+
+<!-- Badges -->
+
+<img src="https://img.shields.io/badge/License-MIT-blue.svg" alt="License: MIT">
+<img src="https://img.shields.io/badge/Powered%20by-pnpm%20workspaces-F69220?logo=pnpm&logoColor=white" alt="Powered by pnpm workspaces">
+<img src="https://img.shields.io/badge/TypeScript-007ACC?logo=typescript&logoColor=white" alt="TypeScript">
+<img src="https://img.shields.io/badge/ESM-Ready-green" alt="ESM Ready">
+<img src="https://img.shields.io/badge/node-%3E%3D18.18-339933?logo=node.js&logoColor=white" alt="Node >=18.18">
+
+<table>
+<tr><th>Library</th><th>Version</th><th>Downloads</th><th>Maturity</th></tr>
+<tr>
+<td><a href="./packages/eslint-plugin-feature-flags/README.md"><code>eslint-plugin-feature-flags</code></a></td>
+<td><a href="https://www.npmjs.com/package/eslint-plugin-feature-flags"><img src="https://img.shields.io/npm/v/eslint-plugin-feature-flags.svg?label=npm" alt="eslint-plugin-feature-flags npm version"></a></td>
+<td><a href="https://npm-stat.com/charts.html?package=eslint-plugin-feature-flags"><img src="https://img.shields.io/npm/dm/eslint-plugin-feature-flags.svg?label=downloads" alt="eslint-plugin-feature-flags npm downloads"></a></td>
+<td><a href="https://github.com/arnaud-zg/eslint-plugin-feature-flags/blob/main/.maturity-score/README.md"><img src="https://raw.githubusercontent.com/arnaud-zg/eslint-plugin-feature-flags/main/.maturity-score/eslint-plugin-feature-flags.svg" alt="eslint-plugin-feature-flags maturity"></a></td>
+</tr>
+</table>
+
 </div>
+
+---
 
 Feature flags ship code safely, then stay in the code long after the decision is made. This plugin
 reads your flag list and:
