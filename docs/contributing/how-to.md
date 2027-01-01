@@ -30,16 +30,17 @@ directly.
 
 1. Each pull request that changes the package carries its changeset (see
    [Changeset rules](./reference.md#changeset-rules)).
-2. On `main`, with changesets pending, open the release pull request:
+2. On `main`, with changesets pending, release:
 
    ```sh
    git checkout main && git pull
    pnpm shiplane status   # what is pending
-   pnpm release           # asks which step: pick production to open the release PR
+   pnpm release           # asks which step: production goes to every user
    ```
 
-3. Merge it, then run `pnpm release` again on `main`. It tags the version, publishes it to npm and
-   writes the GitHub Release from the `CHANGELOG.md` entry. It needs `gh` and `npm` signed in.
+3. Pick production and confirm. It opens the release pull request and merges it with no review
+   (`autoRelease` in `shiplane.config.ts`), tags the version, publishes it to npm and writes the
+   GitHub Release from the `CHANGELOG.md` entry. It needs `gh` and `npm` signed in.
 
 ## Publish from GitHub Actions
 
