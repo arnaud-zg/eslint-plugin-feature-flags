@@ -29,13 +29,8 @@ export default defineRelease({
   watch: true,
   modules: [publishedPackage({ packageRegistry: npmPackageRegistry() })],
   // Test versions first, as many steps as a change needs, then npm's latest for everybody.
-  releasePath: [
-    { name: "nightly", optional: true, autoRelease: true },
-    { name: "alpha", optional: true, autoRelease: true },
-    { name: "beta", optional: true, autoRelease: true },
-    { name: "rc", optional: true, autoRelease: true },
-    { name: "production", autoRelease: true },
-  ],
+  // Each step has autoRelease: once you start a release, its release PR is merged with no review.
+  releasePath: "early-access",
   // Built before it publishes: npm gets what this commit holds, not an older dist.
   prepare: "pnpm --filter ./{dir} build",
   features: [
