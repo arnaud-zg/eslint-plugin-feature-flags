@@ -19,6 +19,10 @@ on:
         description: "The tag to ship; shiplane sets it (empty: the ref this runs on)"
         type: string
         default: ""
+      only:
+        description: "Release the units named alone, without what is linked to them"
+        type: boolean
+        default: false
       dry-run:
         description: "Show what would ship, ship nothing"
         type: boolean
@@ -48,8 +52,9 @@ jobs:
         with:
           ref: ${{ inputs.ref }}
           fetch-depth: 0
-      - uses: arnaud-zg/js-packages/packages/shiplane/.github/actions/ship@eca5ae38ab1270a78e5f898c87bfa3c3bb04ebf6 # shiplane@0.6.0-rc.48
+      - uses: arnaud-zg/js-packages/packages/shiplane/.github/actions/ship@4154316de42256bb18290ae5063cbffa7c4fd6b8 # shiplane@0.6.0-rc.49
         with:
           units: ${{ inputs.units }}
           destination: ${{ inputs.destination }}
+          only: ${{ inputs.only }}
           dry-run: ${{ inputs.dry-run }}
