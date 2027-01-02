@@ -241,8 +241,8 @@ catalogs:
       specifier: ^7.0.1
       version: 7.0.1
     shiplane:
-      specifier: 0.6.0-rc.48
-      version: 0.6.0-rc.48
+      specifier: 0.6.0-rc.49
+      version: 0.6.0-rc.49
     tsdown:
       specifier: 0.21.10
       version: 0.21.10
@@ -295,16 +295,16 @@ importers:
         version: 0.7.0(maturity-score@0.7.0(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))))
       '@shiplane/changesets':
         specifier: 'catalog:'
-        version: 0.6.0-rc.47(shiplane@0.6.0-rc.48(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))))
+        version: 0.6.0-rc.47(shiplane@0.6.0-rc.49(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))))
       '@shiplane/git':
         specifier: 'catalog:'
-        version: 0.6.0-rc.47(shiplane@0.6.0-rc.48(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))))
+        version: 0.6.0-rc.47(shiplane@0.6.0-rc.49(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))))
       '@shiplane/github':
         specifier: 'catalog:'
-        version: 0.6.0-rc.47(shiplane@0.6.0-rc.48(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))))
+        version: 0.6.0-rc.47(shiplane@0.6.0-rc.49(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))))
       '@shiplane/npm':
         specifier: 'catalog:'
-        version: 0.6.0-rc.47(shiplane@0.6.0-rc.48(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))))
+        version: 0.6.0-rc.47(shiplane@0.6.0-rc.49(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))))
       '@stryker-mutator/core':
         specifier: 'catalog:'
         version: 10.1.1(@types/node@22.20.7)
@@ -340,7 +340,7 @@ importers:
         version: 7.0.1(supports-color@9.4.0)
       shiplane:
         specifier: 'catalog:'
-        version: 0.6.0-rc.48(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))
+        version: 0.6.0-rc.49(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))
       tsdown:
         specifier: 'catalog:'
         version: 0.21.10(typescript@6.0.3)
@@ -3039,8 +3039,8 @@ packages:
     resolution: {integrity: sha512-PcByqNyT/38F2kDNi006HAMRJaULuBzq/FOsw3qdZvX/GA9W/jamDaRskgHjubHiftXK5sIFxLNkvrXUwcof6Q==}
     engines: {node: '>= 0.4'}
 
-  shiplane@0.6.0-rc.48:
-    resolution: {integrity: sha512-iq+ZsbqTveomAvDBTCJUk7bDBgqUqeMfRo5aJ5CcgRct+e+PVAw33S/maH5FJFpnWCQaXkisO7qu3YQBh7EPmQ==}
+  shiplane@0.6.0-rc.49:
+    resolution: {integrity: sha512-Mko1pPiEww51toasQduQhOrCRicHjqPNHioS/ZUOYgzKt0DoLRFW1UHg2UeBL7FZ1fsHn/bMaG7q7IWqoSd+dQ==}
     hasBin: true
 
   side-channel-list@1.0.1:
@@ -4613,22 +4613,22 @@ snapshots:
 
   '@sec-ant/readable-stream@0.4.1': {}
 
-  '@shiplane/changesets@0.6.0-rc.47(shiplane@0.6.0-rc.48(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))))':
+  '@shiplane/changesets@0.6.0-rc.47(shiplane@0.6.0-rc.49(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))))':
     dependencies:
       '@changesets/config': 4.1.0
-      shiplane: 0.6.0-rc.48(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))
+      shiplane: 0.6.0-rc.49(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))
 
-  '@shiplane/git@0.6.0-rc.47(shiplane@0.6.0-rc.48(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))))':
+  '@shiplane/git@0.6.0-rc.47(shiplane@0.6.0-rc.49(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))))':
     dependencies:
-      shiplane: 0.6.0-rc.48(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))
+      shiplane: 0.6.0-rc.49(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))
 
-  '@shiplane/github@0.6.0-rc.47(shiplane@0.6.0-rc.48(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))))':
+  '@shiplane/github@0.6.0-rc.47(shiplane@0.6.0-rc.49(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))))':
     dependencies:
-      shiplane: 0.6.0-rc.48(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))
+      shiplane: 0.6.0-rc.49(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))
 
-  '@shiplane/npm@0.6.0-rc.47(shiplane@0.6.0-rc.48(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))))':
+  '@shiplane/npm@0.6.0-rc.47(shiplane@0.6.0-rc.49(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))))':
     dependencies:
-      shiplane: 0.6.0-rc.48(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))
+      shiplane: 0.6.0-rc.49(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1)))
 
   '@simple-libs/child-process-utils@2.0.0':
     dependencies:
@@ -6460,7 +6460,7 @@ snapshots:
 
   shell-quote@1.12.0: {}
 
-  shiplane@0.6.0-rc.48(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))):
+  shiplane@0.6.0-rc.49(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))):
     dependencies:
       '@clack/prompts': 1.9.0
       '@maturity-score/git': 0.8.1(maturity-score@0.8.1(vitest@5.1.2(@types/node@22.20.7)(vite@8.3.8(@types/node@22.20.7)(jiti@2.7.0)(yaml@2.9.1))))
